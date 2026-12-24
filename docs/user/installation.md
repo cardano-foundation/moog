@@ -13,8 +13,35 @@ Each release ships, for the `moog` CLI (and separately for `moog-agent` and
 
 - statically linked Linux tarballs: `moog-<version>-x86_64-linux-musl.tar.gz`
   and `moog-<version>-aarch64-linux-musl.tar.gz`
-- Linux packages: `.AppImage`, `.deb` and `.rpm` for both architectures
+- Linux packages: `.AppImage`, `.deb` and `.rpm` for both architectures (of the
+  releases already published, only v2.0.1 carries a `.deb` and an `.rpm`)
 - a macOS tarball: `moog-<version>-aarch64-darwin.tar.gz`
+
+### DEB and RPM
+
+v2.0.1 is the facts-only client. The deployed service still runs 0.5.1.x, so
+for work against it use a 0.5.1.x release instead.
+
+On x86_64:
+
+```bash
+v=2.0.1
+base=https://github.com/cardano-foundation/moog/releases/download/v$v
+
+# Debian / Ubuntu
+curl -LO "$base/moog-$v-x86_64-linux.deb"
+sudo dpkg -i "moog-$v-x86_64-linux.deb"
+
+# Fedora / RHEL
+curl -LO "$base/moog-$v-x86_64-linux.rpm"
+sudo rpm -U --nosignature "moog-$v-x86_64-linux.rpm"
+```
+
+On aarch64 the file names end in `aarch64-linux`. `moog-agent` and
+`moog-oracle` are installed the same way, under their own names.
+
+Only root can change what these packages install. An earlier package is
+replaced by installing the new one over it.
 
 Alternatively, if you are a Nix user you may run the CLI directly from the official repository:
 

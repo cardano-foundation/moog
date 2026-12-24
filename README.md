@@ -92,8 +92,9 @@ for details.
 Download pre-built binaries for `moog`, `moog-agent` and `moog-oracle` from
 the [releases page](https://github.com/cardano-foundation/moog/releases).
 Each release ships Linux tarballs (`*-x86_64-linux-musl.tar.gz` and
-`aarch64` variants, statically linked), AppImage/deb/rpm packages, and an
-`aarch64-darwin` tarball for macOS.
+`aarch64` variants, statically linked), AppImage packages, and an
+`aarch64-darwin` tarball for macOS. For the DEB and RPM packages see the
+[installation page](https://cardano-foundation.github.io/moog/user/installation/).
 
 Alternatively, Nix users can run the CLI directly from the repository:
 
