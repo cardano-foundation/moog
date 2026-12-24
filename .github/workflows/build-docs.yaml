@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: paolino/dev-assets/setup-nix@v0.1.0
+      - uses: paolino/dev-assets/setup-nix@f0b6965054349ee866e4a1261efd378594382058
         with:
           cachix-auth-token: "${{ secrets.CACHIX_AUTH_TOKEN }}"
       - run: nix develop github:paolino/dev-assets?dir=mkdocs -c mkdocs build --strict
@@ -22,12 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: paolino/dev-assets/setup-nix@v0.1.0
+      - uses: paolino/dev-assets/setup-nix@f0b6965054349ee866e4a1261efd378594382058
         with:
           cachix-auth-token: "${{ secrets.CACHIX_AUTH_TOKEN }}"
       # Regenerate deterministically (pure function of flake.lock + cabal.project)
       # and fail if the committed docs/dependencies.md is out of date.
-      - uses: paolino/dev-assets/dep-graph@60fcec8ed6ec760e60cf92a41e6713d77ce49900
+      - uses: paolino/dev-assets/dep-graph@f0b6965054349ee866e4a1261efd378594382058
         with:
           language: haskell
           owner-regex: "paolino|lambdasistemi|cardano-foundation"
@@ -36,7 +36,8 @@ jobs:
           staleness: "false"
       - name: Diff committed dependency graph
         run: |
+          scripts/ci/leave-out-dev-assets-pin /tmp/dependencies.fresh.md
           if ! diff -u docs/dependencies.md /tmp/dependencies.fresh.md; then
-            echo "::error::docs/dependencies.md is stale — regenerate it with the dep-graph action (staleness:false) and commit."
+            echo "::error::docs/dependencies.md is stale — regenerate it with the dep-graph action (staleness:false), run scripts/ci/leave-out-dev-assets-pin on it and commit."
             exit 1
           fi

@@ -20,7 +20,7 @@
     "CHaP_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1774345081,
+        "lastModified": 1774292745,
         "narHash": "sha256-m/+P0W4C6tYojUPSq8tY4Dwan14bDA2aXbkctWTonj8=",
         "owner": "intersectmbo",
         "repo": "cardano-haskell-packages",
@@ -384,16 +384,15 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1780220141,
-        "narHash": "sha256-JzGx+Ula5NnVlo8dxs+OxzNvCR/js6jFGprsWOZ+/II=",
+        "lastModified": 1798115414,
+        "narHash": "sha256-OazfOFVETK2ZPSYRm1JcvgYQnTwshI9hDtQuLrckbM0=",
         "owner": "paolino",
         "repo": "dev-assets",
-        "rev": "b901b08ce8d2e290d84e323486f7fa216b190df9",
+        "rev": "f0b6965054349ee866e4a1261efd378594382058",
         "type": "github"
       },
       "original": {
         "owner": "paolino",
-        "ref": "v0.1.0",
         "repo": "dev-assets",
         "type": "github"
       }

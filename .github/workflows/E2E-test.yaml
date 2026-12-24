@@ -79,7 +79,7 @@ jobs:
           token: ${{ secrets.MOOG_GITHUB_PAT || github.token }}
           path: cardano-mpfs-offchain
 
-      - uses: paolino/dev-assets/setup-nix@v0.1.0
+      - uses: paolino/dev-assets/setup-nix@f0b6965054349ee866e4a1261efd378594382058
         with:
           cachix-auth-token: "${{ secrets.CACHIX_AUTH_TOKEN }}"
 

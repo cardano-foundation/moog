@@ -22,8 +22,9 @@ source tmp/prod-setup.sh
 
 > **Asset naming history:** ≤ v0.4.1.2 used `moog-vX.Y.Z.W-linux64.tar.gz`;
 > v0.5.x switched to per-arch names — `moog-X.Y.Z.W-x86_64-linux-musl.tar.gz`
-> (musl = static/portable), plus `.AppImage`, `.deb`, `.rpm`, and aarch64
-> variants. Always match what `.github/workflows/cardano-node.yaml` downloads.
+> (musl = static/portable), plus `.AppImage` and aarch64 variants. No 0.5.x
+> release carries a `.deb` or an `.rpm`. Always match what
+> `.github/workflows/cardano-node.yaml` downloads.
 
 **WARNING**: `moog-head` in `/code/moog/tmp/` is a dev build. It reports the same `--version` as the release but encodes Duration differently (`{"minutes":0}` instead of `0`), producing requests the oracle can't parse (`UnknownUpdateValidationFailure`). Never symlink `moog-head` as `moog`. Always download the release binary.
 
