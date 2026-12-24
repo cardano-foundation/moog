@@ -1,0 +1,23 @@
+# One pull request a day, at most, that moves the pins of paolino/dev-assets:
+# the workflows that name it and the flake input.
+version: 2
+
+multi-ecosystem-groups:
+  dev-assets:
+    schedule:
+      interval: "daily"
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    multi-ecosystem-group: "dev-assets"
+    patterns: ["paolino/dev-assets*"]
+    allow:
+      - dependency-name: "paolino/dev-assets*"
+
+  - package-ecosystem: "nix"
+    directory: "/"
+    multi-ecosystem-group: "dev-assets"
+    patterns: ["dev-assets"]
+    allow:
+      - dependency-name: "dev-assets"

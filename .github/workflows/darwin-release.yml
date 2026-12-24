@@ -4,7 +4,7 @@ on:
   push:
     tags: [ "v*" ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, moog-v2 ]
     paths:
       - ".github/workflows/darwin-release.yml"
       - "flake.nix"
@@ -50,7 +50,7 @@ concurrency:
 jobs:
   build-and-release:
     name: Build aarch64-darwin ${{ matrix.executable.name }} artifacts
-    runs-on: macos-14
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
@@ -101,7 +101,7 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Build, smoke-test, and optionally publish Darwin Homebrew artifacts
-        uses: paolino/dev-assets/darwin-homebrew-release@v0.1.0
+        uses: paolino/dev-assets/darwin-homebrew-release@f0b6965054349ee866e4a1261efd378594382058
         with:
           mode: ${{ env.MODE }}
           tag: ${{ env.TAG }}

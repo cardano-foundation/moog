@@ -20,7 +20,7 @@ Computed from the Nix flake closure + `cabal.project` `source-repository-package
 | [**rocksdb-haskell**](https://github.com/lambdasistemi/rocksdb-haskell/tree/a3e86b39f951) | lambdasistemi | RocksDB Haskell Bindings |
 | [**rocksdb-kv-transactions**](https://github.com/lambdasistemi/rocksdb-kv-transactions/tree/e2e77579888e) | lambdasistemi | RocksDB backend for key-value transactions |
 | [**aiken-codegen**](https://github.com/paolino/aiken-codegen/tree/74f364c10e93) | paolino | Haskell DSL for generating Aiken source code |
-| [**dev-assets**](https://github.com/paolino/dev-assets/tree/b901b08ce8d2) | paolino | Actions for haskell, nix and mkdocs workflows |
+| [**dev-assets**](https://github.com/paolino/dev-assets) | paolino | Actions for haskell, nix and mkdocs workflows |
 
 ## Flake inputs
 
@@ -29,7 +29,7 @@ Computed from the Nix flake closure + `cabal.project` `source-repository-package
 | Input | Target | Type | Source |
 |-------|--------|------|--------|
 | `cardano-mpfs-offchain` | lambdasistemi/cardano-mpfs-offchain `5f200647c003` | flake | [flake.nix](https://github.com/cardano-foundation/moog/blob/main/flake.nix) |
-| `dev-assets` | paolino/dev-assets `b901b08ce8d2` | flake | [flake.nix](https://github.com/cardano-foundation/moog/blob/main/flake.nix) |
+| `dev-assets` | paolino/dev-assets (see `flake.lock`) | flake | [flake.nix](https://github.com/cardano-foundation/moog/blob/main/flake.nix) |
 | `mkdocs` | paolino/dev-assets `45d545c4b8b5` | flake | [flake.nix](https://github.com/cardano-foundation/moog/blob/main/flake.nix) |
 | `asciinema` | paolino/dev-assets `45d545c4b8b5` | flake | [flake.nix](https://github.com/cardano-foundation/moog/blob/main/flake.nix) |
 
@@ -266,7 +266,7 @@ graph TD
     rocksdb_haskell["<a href='https://github.com/lambdasistemi/rocksdb-haskell/tree/a3e86b39f951'>rocksdb-haskell</a><br/>RocksDB Haskell Bindings<br/><a href='https://github.com/lambdasistemi/rocksdb-haskell/commit/a3e86b39f951'><code>a3e86b39f951</code></a>"]:::haskell
     rocksdb_kv_transactions["<a href='https://github.com/lambdasistemi/rocksdb-kv-transactions/tree/e2e77579888e'>rocksdb-kv-transactions</a><br/>RocksDB backend for key-value<br/>transactions<br/><a href='https://github.com/lambdasistemi/rocksdb-kv-transactions/commit/e2e77579888e'><code>e2e77579888e</code></a>"]:::haskell
     aiken_codegen["<a href='https://github.com/paolino/aiken-codegen/tree/74f364c10e93'>aiken-codegen</a><br/>Haskell DSL for generating Aiken source<br/>code<br/><a href='https://github.com/paolino/aiken-codegen/commit/74f364c10e93'><code>74f364c10e93</code></a>"]:::haskell
-    dev_assets["<a href='https://github.com/paolino/dev-assets/tree/b901b08ce8d2'>dev-assets</a><br/>Actions for haskell, nix and mkdocs<br/>workflows<br/><a href='https://github.com/paolino/dev-assets/commit/b901b08ce8d2'><code>b901b08ce8d2</code></a>"]:::nix
+    dev_assets["<a href='https://github.com/paolino/dev-assets'>dev-assets</a><br/>Actions for haskell, nix and mkdocs<br/>workflows<br/><a href='https://github.com/paolino/dev-assets'><code>see flake.lock</code></a>"]:::nix
 
     moog -->|"cardano-mpfs-offchain"| cardano_mpfs_offchain
     moog -->|"dev-assets"| dev_assets

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# The dependency graph names every pinned commit. Dependabot moves this
+# project's own pin of paolino/dev-assets in flake.lock and cannot regenerate
+# the graph, so that one commit is left out of the committed copy. Every other
+# pin is still compared.
+# usage: leave-out-dev-assets-pin GRAPH.md   (from the root of the project)
+set -euo pipefail
+
+pin=$(jq -er '.nodes[.nodes[.root].inputs["dev-assets"]].locked.rev[0:12]' flake.lock)
+
+# the row of the input says where the commit is written; links lead to the
+# repository; a label of the commit says the same as the row
+sed -i \
+  -e "s#^\(| \`dev-assets\` | paolino/dev-assets \)\`$pin\`#\1(see \`flake.lock\`)#" \
+  -e "s#\(https://github\.com/paolino/dev-assets\)/\(tree\|commit\)/${pin}[0-9a-f]*#\1#g" \
+  -e "s#$pin#see flake.lock#g" \
+  "$1"

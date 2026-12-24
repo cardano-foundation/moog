@@ -1,15 +1,14 @@
 name: Linux Release
 
+# Builds, installs and publishes the AppImage, DEB, RPM and static tarball of
+# moog, moog-oracle and moog-agent with the shared workflow of
+# paolino/dev-assets. A pull request publishes nothing.
+
 on:
   push:
     tags: [ "v*" ]
   pull_request:
-    branches: [ main ]
-    paths:
-      - ".github/workflows/release.yml"
-      - "flake.nix"
-      - "flake.lock"
-      - "nix/**"
+    branches: [ main, moog-v2 ]
   workflow_dispatch:
     inputs:
       mode:
@@ -33,75 +32,59 @@ on:
           - "no"
           - "yes"
 
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: linux-release-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref_name || inputs.tag || inputs.mode }}
   cancel-in-progress: false
 
 jobs:
-  linux-bundles:
-    name: Build Linux ${{ matrix.executable.name }} (${{ matrix.arch.id }})
-    # x86_64 non-fork builds run on the ARC nix-enabled-runners;
-    # fork PRs and aarch64 fall back to the matrix runner (GitHub-hosted).
-    runs-on: ${{ (matrix.arch.id == 'x86_64' && !github.event.pull_request.head.repo.fork) && 'nix-enabled-runners' || matrix.arch.runner }}
-    strategy:
-      fail-fast: false
-      matrix:
-        arch:
-          - id: x86_64
-            runner: ubuntu-latest
-          - id: aarch64
-            runner: ubuntu-24.04-arm
-        executable:
-          - name: moog
-            release-output: moog-linux-release-artifacts
-            dev-output: moog-linux-dev-release-artifacts
-            dev-tag: dev-linux-moog
-          - name: moog-oracle
-            release-output: moog-oracle-linux-release-artifacts
-            dev-output: moog-oracle-linux-dev-release-artifacts
-            dev-tag: dev-linux-moog-oracle
-          - name: moog-agent
-            release-output: moog-agent-linux-release-artifacts
-            dev-output: moog-agent-linux-dev-release-artifacts
-            dev-tag: dev-linux-moog-agent
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-          ref: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag || github.ref }}
-
-      - uses: paolino/dev-assets/setup-nix@v0.1.0
-        with:
-          cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
-
-      - uses: paolino/dev-assets/linux-release@v0.1.0
-        with:
-          mode: >-
-            ${{
-              github.event_name == 'pull_request' && 'dev-linux'
-              || inputs.mode
-              || 'release'
-            }}
-          tag: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
-          publish: >-
-            ${{
-              github.event_name == 'push' && 'yes'
-              || inputs.publish
-              || 'no'
-            }}
-          release-output: ${{ matrix.executable.release-output }}
-          dev-output: ${{ matrix.executable.dev-output }}
-          executable-name: ${{ matrix.executable.name }}
-          usage-grep: "Missing"
-          dev-tag: ${{ matrix.executable.dev-tag }}
-          release-version-command: "nix eval .#version --raw"
-          release-check-command: 'test "$(nix eval .#version --raw)" = "${TAG#v}"'
-          release-title: moog ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
-          dev-release-title: ${{ matrix.executable.name }} dev Linux bundles
-          github-token: ${{ github.token }}
+  linux:
+    name: linux
+    # this job, and no other here, may make the release and attach the files;
+    # it never does on a pull request
+    permissions:
+      contents: write
+    uses: paolino/dev-assets/.github/workflows/linux-packages.yml@f0b6965054349ee866e4a1261efd378594382058
+    with:
+      # earlier-version: a release has to install over the published DEB and
+      # RPM of v2.0.1, which carry this version. A development build carries the
+      # current version, so it is tried over an older one.
+      programs: |
+        [{"name": "moog",
+          "release-output": "moog-linux-release-artifacts",
+          "dev-output": "moog-linux-dev-release-artifacts",
+          "smoke-args": "--help",
+          "usage-grep": "Usage:",
+          "earlier-name": "moog-exe-moog",
+          "earlier-version": "${{ (github.event_name == 'pull_request' || inputs.mode == 'dev-linux') && '0.0.1' || '2.0.1-2' }}",
+          "dev-tag": "dev-linux-moog"},
+         {"name": "moog-oracle",
+          "release-output": "moog-oracle-linux-release-artifacts",
+          "dev-output": "moog-oracle-linux-dev-release-artifacts",
+          "smoke-args": "--help",
+          "usage-grep": "Usage:",
+          "earlier-name": "moog-exe-moog-oracle",
+          "earlier-version": "${{ (github.event_name == 'pull_request' || inputs.mode == 'dev-linux') && '0.0.1' || '2.0.1-2' }}",
+          "dev-tag": "dev-linux-moog-oracle"},
+         {"name": "moog-agent",
+          "release-output": "moog-agent-linux-release-artifacts",
+          "dev-output": "moog-agent-linux-dev-release-artifacts",
+          "smoke-args": "--help",
+          "usage-grep": "Usage:",
+          "earlier-name": "moog-exe-moog-agent",
+          "earlier-version": "${{ (github.event_name == 'pull_request' || inputs.mode == 'dev-linux') && '0.0.1' || '2.0.1-2' }}",
+          "dev-tag": "dev-linux-moog-agent"}]
+      systems: |
+        [{"system": "x86_64-linux", "runner": "ubuntu-latest"},
+         {"system": "aarch64-linux", "runner": "ubuntu-24.04-arm"}]
+      mode: ${{ github.event_name == 'pull_request' && 'dev-linux' || inputs.mode || 'release' }}
+      tag: ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+      # a start by hand in dev-linux mode updates the three development tags
+      publish: ${{ github.event_name == 'push' || inputs.publish == 'yes' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'dev-linux') }}
+      version-command: nix eval .#version --raw
+      check-command: 'test "$(nix eval .#version --raw)" = "${TAG#v}"'
+      release-title: moog ${{ github.ref_type == 'tag' && github.ref_name || inputs.tag }}
+    secrets:
+      CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
