@@ -14,6 +14,9 @@ updates:
     patterns: ["paolino/dev-assets*"]
     allow:
       - dependency-name: "paolino/dev-assets*"
+    # no three-day wait: it holds back one of the two dev-assets pins and not the other
+    cooldown:
+      exclude: ["paolino/dev-assets*"]
 
   - package-ecosystem: "nix"
     directory: "/"
@@ -21,3 +24,6 @@ updates:
     patterns: ["dev-assets"]
     allow:
       - dependency-name: "dev-assets"
+    # no three-day wait: it holds back one of the two dev-assets pins and not the other
+    cooldown:
+      exclude: ["dev-assets"]
