@@ -50,7 +50,7 @@ concurrency:
 jobs:
   build-and-release:
     name: Build aarch64-darwin ${{ matrix.executable.name }} artifacts
-    runs-on: macos-14
+    runs-on: macos-15
     strategy:
       fail-fast: false
       matrix:
@@ -101,7 +101,7 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Build, smoke-test, and optionally publish Darwin Homebrew artifacts
-        uses: paolino/dev-assets/darwin-homebrew-release@v0.1.0
+        uses: paolino/dev-assets/darwin-homebrew-release@07abcd52942737fd66999bc1516af5f4c665a31f
         with:
           mode: ${{ env.MODE }}
           tag: ${{ env.TAG }}
@@ -123,6 +123,9 @@ jobs:
           tap-token: ${{ secrets.TAP_TOKEN }}
           release-check-command: 'test "$(nix eval .#version --raw)" = "${TAG#v}"'
           release-title: ${{ matrix.executable.name }} ${{ env.TAG }}
+          # releases from this branch are not the "latest" ones and leave the
+          # formulas of the tap alone: v2.0.x is what they serve
+          make-latest: "no"
           dev-release-title: ${{ matrix.executable.name }} dev Homebrew
           tarball-smoke-script: |
             ${{ matrix.executable.name }} --help >/tmp/exe.out 2>&1
